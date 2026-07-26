@@ -1,19 +1,23 @@
 # 🛍️ Agente RAG — BimBam Buy
 
-> Asistente de lenguaje natural para consultar la **Política de Reembolsos y Devoluciones** de BimBam Buy, construido con Retrieval-Augmented Generation (RAG) sobre Cohere + FAISS + Streamlit.
+> Asistente de lenguaje natural para consultar la **Política de Reembolsos y Devoluciones** de BimBam Buy.  
+> Construido con **RAG** (Retrieval-Augmented Generation) usando Cohere + FAISS + Streamlit e implementado en **Oracle Cloud Infrastructure (OCI)**.
 
 ---
 
 ## 📋 Tabla de Contenidos
 
 - [Descripción del Proyecto](#-descripción-del-proyecto)
-- [Arquitectura](#-arquitectura)
+- [Cumplimiento de las 3 Etapas](#-cumplimiento-de-las-3-etapas-del-desafío)
+- [Deploy en OCI](-deploy-en-oci)
+- [Arquitectura](-arquitectura)
 - [Stack Tecnológico](#-stack-tecnológico)
 - [Ejemplos de Preguntas y Respuestas](#-ejemplos-de-preguntas-y-respuestas)
 - [Instrucciones para Ejecutar](#-instrucciones-para-ejecutar)
-- [Deploy en OCI](#-deploy-en-oci)
+- [Estructura del Proyecto](#estructura-del-proyecto)
 
 ---
+
 
 ## 📌 Descripción del Proyecto
 
@@ -23,6 +27,31 @@ En lugar de buscar manualmente en el PDF, el usuario simplemente escribe su preg
 1. Recupera los fragmentos más relevantes del documento.
 2. Genera una respuesta precisa y contextualizada usando un LLM.
 3. Muestra las fuentes exactas del documento utilizadas para construir la respuesta.
+
+---
+
+## 🎯 Cumplimiento de las 3 Etapas del Desafío
+
+Este proyecto resuelve de forma completa las **tres etapas** exigidas por el Challenge Alura Agente:
+
+| Etapa | Requisito del desafío | Cómo se cumple en este proyecto |
+|-------|-----------------------|---------------------------------|
+| **1** | Elegir un documento (PDF/CSV) y crear código que **lea y procese** ese archivo | Se lee el PDF `caso1.pdf` con `pypdf`, se divide en chunks con `RecursiveCharacterTextSplitter` y se generan embeddings con Cohere (`embed-multilingual-v3.0`). El contenido queda indexado en FAISS. |
+| **2** | Construir un **agente de IA** que responda preguntas sobre el documento | El usuario hace una pregunta en lenguaje natural → se recuperan los 4 fragmentos más relevantes → Cohere (`command-r-plus-08-2024`) genera una respuesta clara y contextualizada, mostrando las fuentes utilizadas. |
+| **3** | Hacer el **deploy en la nube de Oracle (OCI)** | La aplicación está desplegada públicamente en una instancia Always Free de Oracle Linux. |
+
+---
+
+## ☁️ Deploy en OCI
+
+La aplicación está desplegada y disponible públicamente en Oracle Cloud Infrastructure (OCI) usando una instancia **Always Free** de Oracle Linux.
+
+**URL pública del agente:**  
+🌐 [http://136.248.76.171:8501](http://136.248.76.171:8501)
+
+---
+
+![Agente Desplegado](image.png)
 
 ---
 
@@ -252,23 +281,14 @@ Ejecuta 3 preguntas de prueba automáticamente y muestra las respuestas en conso
 
 ---
 
-## ☁️ Deploy en OCI
-
-La aplicación está desplegada y disponible públicamente en Oracle Cloud Infrastructure (OCI) usando una instancia **Always Free** de Oracle Linux.
-
-🌐 **URL pública:** [`http://136.248.76.171:8501`](http://136.248.76.171:8501)
-
----
-
-![Agente Desplegado](image.png)
----
 
 ## 📄 Licencia
 
-Este proyecto fue desarrollado como parte de un challenge técnico. Todos los derechos sobre el documento `caso1.pdf` pertenecen a BimBam Buy.
+Proyecto desarrollado como parte del Challenge Alura Agente – ONE IA FOR TECH.
+Todos los derechos sobre el documento `caso1.pdf` pertenecen a BimBam Buy.
 
 ---
 
 <p align="center">
-  Hecho con ❤️ usando Cohere · FAISS · Streamlit
+  Hecho con ❤️ usando Cohere · FAISS · Streamlit · Oracle Cloud
 </p>
